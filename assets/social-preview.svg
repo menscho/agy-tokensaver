@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="agy-tokensaver GitHub Social Preview">
+  <defs>
+    <style>
+      .t { font-family: "Inter", "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+    <radialGradient id="glow1" cx="82%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#4ade80" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#070708" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="15%" cy="88%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#070708" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181f" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1280" height="640" fill="#070708"/>
+  <rect width="1280" height="640" fill="url(#grid)" opacity="0.65"/>
+  <rect width="1280" height="640" fill="url(#glow1)"/>
+  <rect width="1280" height="640" fill="url(#glow2)"/>
+  <rect x="24" y="24" width="1232" height="592" rx="20" fill="none" stroke="#1f1f26" stroke-width="1.5"/>
+
+  <!-- Top Row: Logo + Title + Pill -->
+  <g transform="translate(72, 68)">
+    <rect width="74" height="74" rx="16" fill="#111116" stroke="#282832" stroke-width="1.5"/>
+    <g transform="translate(8, 8) scale(0.45)" fill="none">
+      <path d="M64 22L24 44L64 66L104 44L64 22Z" stroke="#ececef" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 64L64 86L104 64" stroke="#4ade80" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 84L64 106L104 84" stroke="#8e8e98" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="96" y="34" class="t" font-size="36" font-weight="700" fill="#f4f4f6" letter-spacing="-0.6">agy-tokensaver</text>
+    <text x="96" y="64" class="m" font-size="18" fill="#8e8e98">github.com/menscho/agy-tokensaver</text>
+  </g>
+
+  <!-- Top-Right Badge -->
+  <g transform="translate(918, 78)">
+    <rect width="290" height="42" rx="21" fill="#0f1b14" stroke="#22543d" stroke-width="1.5"/>
+    <circle cx="24" cy="21" r="5" fill="#4ade80"/>
+    <text x="40" y="27" class="m" font-size="15" font-weight="600" fill="#86efac">GOOGLE ANTIGRAVITY PLUGIN</text>
+  </g>
+
+  <!-- Headline -->
+  <text x="72" y="214" class="t" font-size="38" font-weight="700" fill="#ffffff" letter-spacing="-0.6">Cut Antigravity token bills &amp; speed up long chats.</text>
+  <text x="72" y="254" class="t" font-size="20" fill="#a1a1aa">Cache-aware Auto-Handoff, Gemini 4 cache protection, 5 batched MCP tools &amp; live sidebar HUD.</text>
+
+  <!-- Three Metric Cards -->
+  <!-- Card 1 -->
+  <g transform="translate(72, 298)">
+    <rect width="362" height="172" rx="16" fill="#0d0d12" stroke="#2d5a3f" stroke-width="1.5"/>
+    <text x="26" y="38" class="m" font-size="13.5" font-weight="600" fill="#4ade80">LIVE HARD SUITE (MAX MODE)</text>
+    <text x="26" y="90" class="t" font-size="36" font-weight="700" fill="#ffffff" letter-spacing="-0.6">−24% tokens</text>
+    <text x="26" y="124" class="m" font-size="16.5" font-weight="600" fill="#4ade80">−9.0% cost · 18/18 passed</text>
+    <text x="26" y="150" class="t" font-size="13.5" fill="#8e8e98">54 live runs on gemini-4-hydrogen-xhigh</text>
+  </g>
+
+  <!-- Card 2 -->
+  <g transform="translate(459, 298)">
+    <rect width="362" height="172" rx="16" fill="#0d0d12" stroke="#25252e" stroke-width="1.5"/>
+    <text x="26" y="38" class="m" font-size="13.5" font-weight="600" fill="#38bdf8">LONG CHATS (&gt;400K REPLAY)</text>
+    <text x="26" y="90" class="t" font-size="36" font-weight="700" fill="#ffffff" letter-spacing="-0.6">−24% to −30%</text>
+    <text x="26" y="124" class="m" font-size="16.5" font-weight="600" fill="#7dd3fc">−16% to −21% overall est.</text>
+    <text x="26" y="150" class="t" font-size="13.5" fill="#8e8e98">Replayed across 86 sessions (4,688 turns)</text>
+  </g>
+
+  <!-- Card 3 -->
+  <g transform="translate(846, 298)">
+    <rect width="362" height="172" rx="16" fill="#0d0d12" stroke="#25252e" stroke-width="1.5"/>
+    <text x="26" y="38" class="m" font-size="13.5" font-weight="600" fill="#a1a1aa">ZERO RUNTIME DEPENDENCIES</text>
+    <text x="26" y="90" class="t" font-size="36" font-weight="700" fill="#ffffff" letter-spacing="-0.6">Python 3.9+</text>
+    <text x="26" y="124" class="m" font-size="16.5" font-weight="600" fill="#e4e4e7">No Node · No pip · Fail-open</text>
+    <text x="26" y="150" class="t" font-size="13.5" fill="#8e8e98">macOS · Linux · Windows · Native diffs</text>
+  </g>
+
+  <!-- Bottom Feature Pill Bar -->
+  <g transform="translate(72, 514)">
+    <rect x="0" y="0" width="206" height="48" rx="10" fill="#121218" stroke="#24242e"/>
+    <text x="103" y="30" class="t" font-size="16" font-weight="600" fill="#e4e4e7" text-anchor="middle">Auto-Handoff</text>
+
+    <rect x="224" y="0" width="268" height="48" rx="10" fill="#121218" stroke="#24242e"/>
+    <text x="358" y="30" class="t" font-size="16" font-weight="600" fill="#e4e4e7" text-anchor="middle">Gemini 4 Cache Guard</text>
+
+    <rect x="510" y="0" width="234" height="48" rx="10" fill="#121218" stroke="#24242e"/>
+    <text x="627" y="30" class="t" font-size="16" font-weight="600" fill="#e4e4e7" text-anchor="middle">5 Batched MCP Tools</text>
+
+    <rect x="762" y="0" width="200" height="48" rx="10" fill="#121218" stroke="#24242e"/>
+    <text x="862" y="30" class="t" font-size="16" font-weight="600" fill="#e4e4e7" text-anchor="middle">Read &amp; Dup Guards</text>
+
+    <rect x="980" y="0" width="156" height="48" rx="10" fill="#121218" stroke="#24242e"/>
+    <text x="1058" y="30" class="t" font-size="16" font-weight="600" fill="#4ade80" text-anchor="middle">Sidebar HUD</text>
+  </g>
+</svg>
