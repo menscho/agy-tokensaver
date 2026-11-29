@@ -612,11 +612,13 @@ class TestMcpAppModules(unittest.TestCase):
         # Simulator respects Neon's 1800s (30m) cold window: a 10m idle gap does NOT cold-roll, a 35m gap DOES
         short_turns = [(18_000, 0, 200)] + [(3_000, 55_000 + i * 2_000, 200) for i in range(6)]
         elig = [False] * 5 + [True, False]
+        gaps_10m: list[float | None] = [*([10.0] * 5), 600.0, None]
+        gaps_35m: list[float | None] = [*([10.0] * 5), 2100.0, None]
         _, _, rolls_10m = self.rollover._simulate_rollover_session(
-            short_turns, None, settled=elig, gaps=[10.0] * 5 + [600.0, None], ttl_cliff=1800, on_user_turn=True, delegated=False
+            short_turns, None, settled=elig, gaps=gaps_10m, ttl_cliff=1800, on_user_turn=True, delegated=False
         )
         _, _, rolls_35m = self.rollover._simulate_rollover_session(
-            short_turns, None, settled=elig, gaps=[10.0] * 5 + [2100.0, None], ttl_cliff=1800, on_user_turn=True, delegated=False
+            short_turns, None, settled=elig, gaps=gaps_35m, ttl_cliff=1800, on_user_turn=True, delegated=False
         )
         self.assertEqual(rolls_10m, 0, "10m pause on Neon stays warm under 30m cold window")
         self.assertEqual(rolls_35m, 1, "35m pause on Neon triggers cold-cache rollover")

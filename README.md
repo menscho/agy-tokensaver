@@ -1,14 +1,78 @@
+<div align="center">
+
+<img src="assets/logo.svg" alt="agy-tokensaver logo" width="76" />
+
 # agy-tokensaver
 
-<p align="left">
+**Cut Google Antigravity token bills & speed up long chats — zero dependencies**
+
+<p>
   <a href="https://github.com/menscho/agy-tokensaver/actions/workflows/test.yml"><img src="https://github.com/menscho/agy-tokensaver/actions/workflows/test.yml/badge.svg" alt="CI"/></a>
   <a href="https://github.com/menscho/agy-tokensaver/releases"><img src="https://img.shields.io/badge/release-v1.6.1-4ade80?style=flat-square&labelColor=0d0d11" alt="Release v1.6.1"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8e8e98?style=flat-square&labelColor=0d0d11" alt="MIT"/></a>
+  <a href="https://github.com/menscho/agy-tokensaver/stargazers"><img src="https://img.shields.io/github/stars/menscho/agy-tokensaver?style=flat-square&color=facc15&labelColor=0d0d11" alt="GitHub Stars"/></a>
+  <img src="https://img.shields.io/badge/python-%3E%3D3.9-38bdf8?style=flat-square&labelColor=0d0d11" alt="Python 3.9+"/>
+  <img src="https://img.shields.io/badge/runtime%20deps-0-4ade80?style=flat-square&labelColor=0d0d11" alt="Zero Runtime Dependencies"/>
+  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-64748b?style=flat-square&labelColor=0d0d11" alt="Platforms"/>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8e8e98?style=flat-square&labelColor=0d0d11" alt="MIT License"/></a>
 </p>
 
-A Google Antigravity plugin that makes agent sessions cheaper and faster. It cuts the number of model turns, keeps junk out of the context window, and moves very long chats to a fresh one before they get expensive.
+English · [简体中文](README.zh-CN.md) · [Quick Start](#quick-start) · [Why This](#why-agy-tokensaver) · [Measured Results](#results) · [Modes](#modes) · [Batched Tools](#the-batched-tools) · [Docs](#docs)
 
-It needs Python 3.9 or newer and nothing else: no packages, no Node, no Perl. [`ripgrep`](https://github.com/BurntSushi/ripgrep) makes search faster if you have it.
+</div>
+
+---
+
+**`agy-tokensaver`** is a local, zero-dependency plugin for **Google Antigravity** (Desktop, IDE, and CLI) that attacks every part of your token bill at once: **Auto-Handoff** for long chats, **Gemini 4 prompt-cache protection**, **Max mode** to cut verbose output (30–45% of real bills), **read & duplicate guards**, **5 batched MCP tools**, and a **native sidebar HUD** — powered purely by Python 3.9+ stdlib (no packages, no Node, no Perl).
+
+| Live Hard Suite (Max) | Long Chats >400k (Replay Est.) | Runtime Requirements | Safety & Native UI |
+| :---: | :---: | :---: | :---: |
+| **18/18 passed**<br><sub>`−24%` tokens · `−9.0%` weighted cost</sub> | **−24% to −30% cost**<br><sub>`−16% to −21%` across 86 real sessions</sub> | **Python 3.9+ only**<br><sub>0 packages · no Node · optional `rg`</sub> | **Fail-open & local**<br><sub>Native diffs & `run_command` untouched</sub> |
+
+<p align="center">
+  <img src="docs/assets/hud-preview.svg" alt="agy-tokensaver native Antigravity sidebar HUD showing quota savings, cache warmth, and Auto-Handoff status" width="100%" />
+</p>
+
+## Quick Start
+
+### One-Command Install (Recommended)
+
+**macOS / Linux / WSL:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/menscho/agy-tokensaver/main/install.sh | bash
+```
+
+**Windows (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/menscho/agy-tokensaver/main/install.ps1 | iex
+```
+
+Restart Antigravity and open **agy-tokensaver** in the sidebar. New installs start in **Max** mode (the best measured setting); updates preserve your current mode and stats.
+
+<details>
+<summary><strong>Manual ZIP install, doctor check, CLI mode & uninstall</strong></summary>
+
+Download `agy-tokensaver-v1.6.1.zip` from [GitHub Releases](https://github.com/menscho/agy-tokensaver/releases), extract it, and run:
+
+- **Windows:** double-click `Install-TokenSaver.bat`
+- **macOS:** double-click `Install-TokenSaver.command`
+- **Linux or any terminal:** `python3 install.py` (`python` on Windows)
+
+| Command | What it does |
+| :--- | :--- |
+| `python3 install.py --remote` | Downloads and installs the latest release with SHA-256 + attestation verification. |
+| `python3 install.py --doctor` | Checks Python, plugin paths, data folder, hook registration, `rg`, and startup hook speed. |
+| `python3 install.py --uninstall` | Removes the plugin. Add `--purge-stats` to delete saved statistics too. |
+| `python3 mcp_app/server.py --cli --help` | Runs the 5 batched tools from a terminal or subagent without MCP. |
+
+</details>
+
+## Why agy-tokensaver?
+
+If you have seen [`INK-Q/agy-fast`](https://github.com/INK-Q/agy-fast) or standalone quota monitors, here is how `agy-tokensaver` fits in:
+
+- **Full-lifecycle cost control in one plugin.** Includes a pure-Python port of the 5 batched MCP tools, startup repo snapshot, and output folding from `agy-fast` (MIT), **plus** cache-aware **Auto-Handoff**, **Gemini 4 per-model cache protection**, **Max mode** concise-output rules, and **read/duplicate/lockfile guards**.
+- **Built around real session telemetry, not guesses.** Replaying 86 real Antigravity sessions (4,688 turns) showed that **output tokens are 30–45% of the bill** and that **naive context resets can increase cost (+2.8%) when the prompt cache is warm**. Auto-Handoff weighs cache warmth and model TTLs before rolling over.
+- **Native sidebar HUD + zero Node.js.** Inspect live quota savings, cache hit rate, handoff archives, and switch modes from the Antigravity sidebar with zero external runtime dependencies.
 
 ## How it saves
 
@@ -20,7 +84,7 @@ The plugin works on five parts of the bill at once.
 | **Smaller tool output** | Guards block reads of lockfiles, binaries and generated files, skip re-reads of files the agent already has, cap huge reads and logs, and fold long passing test output into a one-line summary. | Context size |
 | **Shorter replies** | In Max mode, four short rules ask the agent to batch calls, edit files instead of rewriting them, and skip filler. Output tokens are 30–45% of the bill on recorded sessions. | Cost |
 | **Fresh chats** | Auto-Handoff watches each chat's size and cache state. When a chat gets too long or its prompt cache has expired, it opens a new chat with a short handoff note (goal, current state, changed files, errors, test commands) and archives the old one. On Gemini 4 it never lets a chat grow past 180k, where cache misses climb sharply. | Cost on long chats |
-| **Cache protection** | Knows how each Gemini 4 model keeps its prompt cache (Neon well, Carbon, Argon and Orchestrator poorly, per user reports) and tells you once when a long chat runs on a model that keeps losing it. `run_checks` returns within 90 s so long check batches don't let the cache go cold. | Cost and speed on Gemini 4 |
+| **Cache protection** | Knows how each Gemini 4 model keeps its prompt cache (Neon 30m window; Carbon, Argon and Orchestrator shorter/volatile per user reports) and tells you once when a long chat runs on a model that keeps losing it. `run_checks` returns within 90 s so long check batches don't let the cache go cold. | Cost and speed on Gemini 4 |
 
 Native `run_command` calls and their output are never changed.
 
@@ -36,6 +100,10 @@ All numbers are measured unless marked as an estimate. Full tables and methods a
 | **Replay, second machine** (estimate) | 30 shorter sessions, only one over 400k | About −1% cost. Guards alone: −0.7%. |
 | **Tool output benchmark** | `python3 scripts/benchmark.py --demo`: 10 hook and tool calls on synthetic files | −81% tool tokens (66k → 12k). A worst case, not a typical session. |
 
+<p align="center">
+  <img src="docs/assets/benchmark-chart.svg" alt="Real-session replay estimate benchmark across 86 Antigravity sessions and 4,688 turns" width="100%" />
+</p>
+
 **What this means for you:**
 
 - **Long chats save the most.** Auto-Handoff does little below about 110k tokens and a lot above 200k.
@@ -45,23 +113,6 @@ All numbers are measured unless marked as an estimate. Full tables and methods a
 - **The batched tools have not had a live A/B yet.** The benchmark above measures their output size, not how many turns they save. A model of the turn savings is in [docs/perf.md](docs/perf.md#7-modelled-estimate-for-the-batched-tools-not-measured), clearly marked as a model.
 
 Each guarded tool call adds one hook run: 50–90 ms in CI (Linux, macOS, Windows) and up to about 150 ms on a slower Windows PC. Most of that is Python starting up.
-
-## Install and remove
-
-Download `agy-tokensaver-v1.6.1.zip` from [Releases](https://github.com/menscho/agy-tokensaver/releases), extract it, and run the installer:
-
-- **Windows:** double-click `Install-TokenSaver.bat`
-- **macOS:** double-click `Install-TokenSaver.command`
-- **Linux or any terminal:** `python3 install.py` (`python` on Windows)
-
-Restart Antigravity and open **agy-tokensaver** in the sidebar.
-
-| Command | What it does |
-| :--- | :--- |
-| `python3 install.py --remote` | Downloads and installs the latest release instead of the extracted files. |
-| `python3 install.py --doctor` | Checks Python, plugin paths, the data folder, hook registration, `rg`, and startup hook speed. |
-| `python3 install.py --uninstall` | Removes the plugin. Add `--purge-stats` to delete saved statistics too. |
-| `python3 mcp_app/server.py --cli --help` | Runs the batched tools from a terminal or a subagent without MCP. |
 
 ## Modes
 
@@ -78,7 +129,7 @@ Pick a mode in the sidebar. New installs start in **Max**. Updates keep the mode
 
 ## The batched tools
 
-The tools load with the plugin, so the agent doesn't spend a turn discovering them. Every response stays under 8.8 KB, below the size at which Antigravity moves tool output to a file the agent has to read in another turn.
+The tools load with the plugin (`eager: true`), so the agent doesn't spend a turn discovering them. Every response stays under 8.8 KB, below the size at which Antigravity moves tool output to a file the agent has to read in another turn.
 
 | Tool | Use it to | Instead of |
 | :--- | :--- | :--- |
@@ -113,7 +164,7 @@ Small files and known line ranges are still read with the built-in `read_file`, 
 
 The five batched tools, the startup snapshot and the output folding are a Python port of designs from [INK-Q/agy-fast](https://github.com/INK-Q/agy-fast) (MIT). Its license is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## Docs
+## Docs & Community
 
 - [Performance and benchmarks](docs/perf.md)
 - [Architecture](docs/architecture.md)
@@ -121,4 +172,5 @@ The five batched tools, the startup snapshot and the output folding are a Python
 - [Live evaluation harness](eval/README.md)
 - [Security](SECURITY.md)
 - [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md) · [Discussions](https://github.com/menscho/agy-tokensaver/discussions) · [Report Gemini 4 cache data](https://github.com/menscho/agy-tokensaver/issues/new?template=cache_report.md)
 - [License (MIT)](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
